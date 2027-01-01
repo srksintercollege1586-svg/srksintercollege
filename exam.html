@@ -201,6 +201,22 @@
           <button class="btn btn-outline btn-sm" style="color:var(--red); border-color:#fecaca;" onclick="logoutStudent()">Logout</button>
         </div>
       </div>
+
+      <!-- Post-Submission Result Banner -->
+      <div class="card hidden" id="lastExamBanner" style="border-left:5px solid var(--green); background:#f0fdf4;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <div style="font-size:12px; font-weight:800; color:var(--green);">EXAM SUBMITTED</div>
+            <h3 style="margin:2px 0;" id="lastExamBannerTitle">Result Ready</h3>
+            <div style="font-size:13px; color:#334155;" id="lastExamBannerMeta"></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="lastExamViewBtn">View Answers</button>
+            <button type="button" class="btn btn-gold btn-sm" id="lastExamPdfBtn">Download / Print PDF</button>
+          </div>
+        </div>
+      </div>
+
       <h3 style="margin:14px 4px 10px; color:var(--navy);">Available Exams for Your Class</h3>
       <div id="stuExamsList" class="grid grid-2"></div>
       <div class="card" style="margin-top:18px;">
@@ -865,6 +881,8 @@
     function logoutStudent() {
       removeAntiCheat(); currentStudent = null;
       if (scheduleRefreshTimer) clearInterval(scheduleRefreshTimer);
+      const banner = document.getElementById('lastExamBanner');
+      if (banner) banner.classList.add('hidden');
       document.getElementById('studentAuthCard').classList.remove('hidden');
       document.getElementById('studentDashboard').classList.add('hidden');
     }
@@ -1085,6 +1103,7 @@
     function finalizeExam(isAuto, reason) {
       if (!activeExam) return;
       removeAntiCheat(); clearInterval(examTimerId);
+      const finishedExamTitle = activeExam.title;
       let score = 0, totalMarks = 0;
       const review = examQuestions.map((q, idx) => {
         const m = Number(q.marks) || 1; totalMarks += m;
@@ -1095,7 +1114,7 @@
       const pct = totalMarks ? Math.round((score / totalMarks) * 100) : 0;
       const resId = 'res_' + Date.now();
       state.results.push({
-        id: resId, examId: activeExam.id, examTitle: activeExam.title,
+        id: resId, examId: activeExam.id, examTitle: finishedExamTitle,
         studentId: currentStudent.id, studentName: currentStudent.name, cls: currentStudent.cls,
         score, totalMarks, percentage: pct, status: reason || 'Submitted', submittedAt: Date.now(), review
       });
@@ -1110,7 +1129,21 @@
       document.getElementById('topNavbar').classList.remove('hidden');
       document.getElementById('studentView').classList.remove('hidden');
       renderStudentDashboard();
+
+      const banner = document.getElementById('lastExamBanner');
+      if (banner) {
+        banner.classList.remove('hidden');
+        document.getElementById('lastExamBannerTitle').textContent = `${finishedExamTitle} — ${score}/${totalMarks} (${pct}%)`;
+        document.getElementById('lastExamBannerMeta').textContent = `Rank #${rk.rank}/${rk.total} • Status: ${reason || 'Submitted'}`;
+        document.getElementById('lastExamViewBtn').onclick = () => viewResultById(resId);
+        document.getElementById('lastExamPdfBtn').onclick = () => {
+          viewResultById(resId);
+          printResultPdf();
+        };
+      }
+
       showToast(`${isAuto ? reason : 'Submitted'} • Score: ${score}/${totalMarks} • Rank #${rk.rank}/${rk.total}`);
+      viewResultById(resId);
     }
 
     function adminLogin() {
