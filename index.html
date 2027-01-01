@@ -570,15 +570,16 @@
     } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
     const FIREBASE_CONFIG = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyDACCR0cdCi37MMtW8pdP-qjC4WsHyGyGiU",
+      authDomain: "srksintercollege-c8de2.firebaseapp.com",
+      projectId: "srksintercollege-c8de2",
+      storageBucket: "srksintercollege-c8de2.firebasestorage.app",
+      messagingSenderId: "71297430656",
+      appId: "1:71297430656:web:9438cb29ec354acbe72265",
+      measurementId: "G-71EV2VRCFL"
     };
 
-    const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
+    const isFirebaseConfigured = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
     let db = null;
     if (isFirebaseConfigured) {
       db = getFirestore(initializeApp(FIREBASE_CONFIG));
