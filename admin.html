@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | श्री राजकुमार सिंह इंटर कॉलेज</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-dark: #172554;
+      --accent: #f97316;
+      --bg: #f1f5f9;
+      --white: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: var(--white);
+      padding: 14px 18px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .head-wrap {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--white);
+      border: 2px solid var(--accent);
+    }
+    .brand-lines { text-align: center; line-height: 1.2; }
+    .brand-lines .hi { font-weight: 800; font-size: 1.08rem; }
+    .brand-lines .sub { font-size: 0.78rem; color: #fed7aa; }
+    .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #ffedd5;
+    }
+    .btn {
+      border: none;
+      border-radius: 7px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--white);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); }
+    .btn-accent { background: var(--accent); }
+    .btn-success { background: var(--success); }
+    .btn-danger { background: var(--danger); }
+    .btn-ghost { background: rgba(255,255,255,0.16); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.05);
+    }
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #ffedd5;
+    }
+    .login-card { max-width: 420px; margin: 48px auto; }
+    label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    input, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      background: var(--white);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .list-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      background: #f8fafc;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .photo-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .photo-box img { width: 100%; height: 150px; object-fit: cover; display: block; }
+    .photo-meta { padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+    th { background: #eff6ff; color: var(--primary); }
+    .status { font-size: 0.86rem; font-weight: 700; margin-top: 6px; min-height: 20px; }
+    .err { color: var(--danger); font-size: 0.86rem; font-weight: 700; margin-bottom: 10px; display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-wrap">
+      <div class="brand">
+        <img src="logo.png" alt="Logo" onerror="this.style.display='none'" />
+        <div class="brand-lines">
+          <div class="hi">श्री राजकुमार सिंह इंटर कॉलेज — Admin</div>
+          <div class="sub">UP BOARD AFFLIATED (AFFLIATION NUMBER 33-1586)</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="badge" id="backendStatus">Local Mode</span>
+        <a href="index.html" class="btn btn-ghost btn-sm">← Public Site</a>
+        <button class="btn btn-danger btn-sm" id="logoutBtn" style="display:none;">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Login View -->
+    <div class="card login-card" id="loginCard">
+      <h2>🔒 Admin Login</h2>
+      <div class="err" id="loginErr">Galat Admin ID ya Password!</div>
+      <label for="userInput">Admin ID</label>
+      <input type="text" id="userInput" placeholder="admin" />
+      <label for="passInput">Password</label>
+      <input type="password" id="passInput" placeholder="••••••••" />
+      <button class="btn btn-accent" style="width:100%;" id="loginBtn">Login to Dashboard</button>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard" style="display:none;">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="noticesTab">📌 Notices</button>
+        <button class="tab-btn" data-tab="galleryTab">🖼️ Gallery (Cloudinary)</button>
+        <button class="tab-btn" data-tab="inquiriesTab">📋 Inquiries</button>
+        <button class="tab-btn" data-tab="backupTab">💾 Backup</button>
+      </div>
+
+      <!-- Notices Tab -->
+      <div id="noticesTab" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Add New Notice</h2>
+            <label for="nTitle">Title</label>
+            <input type="text" id="nTitle" placeholder="e.g. Board Practical Schedule" />
+            <label for="nDesc">Details</label>
+            <textarea id="nDesc" rows="3" placeholder="Notice ka vivaran..."></textarea>
+            <button class="btn btn-primary" style="width:100%;" id="saveNoticeBtn">Publish Notice</button>
+            <div class="status" id="noticeStatus"></div>
+          </div>
+          <div class="card">
+            <h2>Published Notices</h2>
+            <div id="noticesList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery Tab -->
+      <div id="galleryTab" class="tab-panel" style="display:none;">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Upload Photo to Cloudinary</h2>
+            <label for="pCaption">Caption</label>
+            <input type="text" id="pCaption" placeholder="e.g. Annual Sports Day" />
+            <label for="pFile">Select Image</label>
+            <input type="file" id="pFile" accept="image/*" />
+            <button class="btn btn-success" style="width:100%;" id="uploadPhotoBtn">Upload &amp; Save</button>
+            <div class="status" id="photoStatus"></div>
+          </div>
+          <div class="card">
+            <h2>Gallery Photos (Delete = Worker + Firestore)</h2>
+            <div class="gallery-grid" id="galleryList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inquiries Tab -->
+      <div id="inquiriesTab" class="tab-panel" style="display:none;">
+        <div class="card">
+          <h2>Admission Inquiries</h2>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr><th>Student</th><th>Class</th><th>Phone</th><th>Message</th></tr>
+              </thead>
+              <tbody id="inquiryRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Backup Tab -->
+      <div id="backupTab" class="tab-panel" style="display:none;">
+        <div class="card">
+          <h2>Local JSON Backup / Restore</h2>
+          <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">
+            Firestore configure hone tak ya offline backup ke liye notices aur gallery ka JSON export/import karein.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <button class="btn btn-primary" id="exportBtn">Download JSON Backup</button>
+            <label class="btn btn-accent" style="margin:0;">
+              Import JSON <input type="file" id="importFile" accept="application/json" style="display:none;" />
+            </label>
+          </div>
+          <div class="status" id="backupStatus"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import {
+      getFirestore, collection, addDoc, deleteDoc, doc,
+      onSnapshot, query, orderBy, serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+    // ====== CONFIG ======
+    const ADMIN_USER = 'admin';
+    const ADMIN_PASS = 'srks1586';
+
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const CLOUDINARY_CLOUD_NAME = "YOUR_CLOUD_NAME";
+    const CLOUDINARY_UPLOAD_PRESET = "YOUR_UNSIGNED_PRESET";
+    const CLOUDINARY_FOLDER = "srks_gallery";
+    const CLOUDINARY_DELETE_WORKER_URL = "https://srks-delete.yourname.workers.dev";
+
+    const isFirebaseReady = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
+    const isCloudinaryReady =
+      CLOUDINARY_CLOUD_NAME && !CLOUDINARY_CLOUD_NAME.startsWith("YOUR_") &&
+      CLOUDINARY_UPLOAD_PRESET && !CLOUDINARY_UPLOAD_PRESET.startsWith("YOUR_");
+
+    let db = null;
+    if (isFirebaseReady) {
+      db = getFirestore(initializeApp(FIREBASE_CONFIG));
+      document.getElementById('backendStatus').textContent = '🟢 Firestore Connected';
+    }
+
+    const K_NOTICES = 'srks_notices_v1';
+    const K_PHOTOS = 'srks_photos_v1';
+    const K_INQ = 'srks_inquiries_v1';
+
+    let notices = [];
+    let photos = [];
+    let inquiries = [];
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).style.display = 'block';
+      };
+    });
+
+    // Auth
+    function setLoggedIn(state) {
+      sessionStorage.setItem('srks_admin_logged', state ? 'true' : 'false');
+      document.getElementById('loginCard').style.display = state ? 'none' : 'block';
+      document.getElementById('dashboard').style.display = state ? 'block' : 'none';
+      document.getElementById('logoutBtn').style.display = state ? 'inline-flex' : 'none';
+    }
+
+    document.getElementById('loginBtn').onclick = () => {
+      const u = document.getElementById('userInput').value.trim();
+      const p = document.getElementById('passInput').value.trim();
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        document.getElementById('loginErr').style.display = 'none';
+        setLoggedIn(true);
+        startListeners();
+      } else {
+        document.getElementById('loginErr').style.display = 'block';
+      }
+    };
+
+    document.getElementById('logoutBtn').onclick = () => setLoggedIn(false);
+
+    // Renderers
+    function renderNotices() {
+      const el = document.getElementById('noticesList');
+      el.innerHTML = notices.length ? notices.map(n => `
+        <div class="list-item">
+          <div>
+            <strong>${n.title}</strong> <small style="color:var(--muted);">(${n.date || ''})</small>
+            <p style="font-size:0.88rem; color:#334155; margin-top:3px;">${n.desc}</p>
+          </div>
+          <button class="btn btn-danger btn-sm" data-del-n="${n.id}">Delete</button>
+        </div>
+      `).join('') : '<p style="color:var(--muted);">Koi notice nahi hai.</p>';
+
+      el.querySelectorAll('[data-del-n]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.del-n;
+          if (isFirebaseReady && db && !String(id).startsWith('local_')) {
+            await deleteDoc(doc(db, 'srks_notices', id));
+          } else {
+            notices = notices.filter(x => String(x.id) !== String(id));
+            localStorage.setItem(K_NOTICES, JSON.stringify(notices));
+            renderNotices();
+          }
+        };
+      });
+    }
+
+    function renderGallery() {
+      const el = document.getElementById('galleryList');
+      el.innerHTML = photos.length ? photos.map(p => `
+        <div class="photo-box">
+          <img src="${p.src}" alt="${p.caption}" />
+          <div class="photo-meta">
+            <span>${p.caption}</span>
+            <button class="btn btn-danger btn-sm" data-del-p="${p.id}">✕</button>
+          </div>
+        </div>
+      `).join('') : '<p style="color:var(--muted);">Koi photo nahi hai.</p>';
+
+      el.querySelectorAll('[data-del-p]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.dataset.delP;
+          const item = photos.find(x => String(x.id) === String(id));
+          if (item?.publicId && CLOUDINARY_DELETE_WORKER_URL && !CLOUDINARY_DELETE_WORKER_URL.includes('yourname')) {
+            try {
+              await fetch(CLOUDINARY_DELETE_WORKER_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ publicId: item.publicId })
+              });
+            } catch (e) { console.error(e); }
+          }
+          if (isFirebaseReady && db && !String(id).startsWith('local_')) {
+            await deleteDoc(doc(db, 'srks_gallery', id));
+          } else {
+            photos = photos.filter(x => String(x.id) !== String(id));
+            localStorage.setItem(K_PHOTOS, JSON.stringify(photos));
+            renderGallery();
+          }
+        };
+      });
+    }
+
+    function renderInquiries() {
+      const tb = document.getElementById('inquiryRows');
+      tb.innerHTML = inquiries.length ? inquiries.map(i => `
+        <tr>
+          <td>${i.studentName || ''}</td>
+          <td>${i.className || ''}</td>
+          <td>${i.parentPhone || ''}</td>
+          <td>${i.message || '-'}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="4" style="color:var(--muted);">Koi inquiry nahi hai.</td></tr>';
+    }
+
+    function startListeners() {
+      if (isFirebaseReady && db) {
+        onSnapshot(query(collection(db, 'srks_notices'), orderBy('createdAt', 'desc')), s => {
+          notices = s.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderNotices();
+        });
+        onSnapshot(query(collection(db, 'srks_gallery'), orderBy('createdAt', 'desc')), s => {
+          photos = s.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderGallery();
+        });
+        onSnapshot(query(collection(db, 'srks_inquiries'), orderBy('createdAt', 'desc')), s => {
+          inquiries = s.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderInquiries();
+        });
+      } else {
+        notices = JSON.parse(localStorage.getItem(K_NOTICES) || '[]');
+        photos = JSON.parse(localStorage.getItem(K_PHOTOS) || '[]');
+        inquiries = JSON.parse(localStorage.getItem(K_INQ) || '[]');
+        renderNotices();
+        renderGallery();
+        renderInquiries();
+      }
+    }
+
+    // Add Notice
+    document.getElementById('saveNoticeBtn').onclick = async () => {
+      const title = document.getElementById('nTitle').value.trim();
+      const desc = document.getElementById('nDesc').value.trim();
+      const st = document.getElementById('noticeStatus');
+      if (!title || !desc) return (st.textContent = '❌ Title aur details dono bharein.');
+      const date = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const payload = { date, title, desc, isNew: true };
+
+      if (isFirebaseReady && db) {
+        await addDoc(collection(db, 'srks_notices'), { ...payload, createdAt: serverTimestamp() });
+      } else {
+        notices.unshift({ id: 'local_' + Date.now(), ...payload });
+        localStorage.setItem(K_NOTICES, JSON.stringify(notices));
+        renderNotices();
+      }
+      document.getElementById('nTitle').value = '';
+      document.getElementById('nDesc').value = '';
+      st.textContent = '✅ Notice published!';
+    };
+
+    // Upload Photo
+    document.getElementById('uploadPhotoBtn').onclick = async () => {
+      const file = document.getElementById('pFile').files[0];
+      const caption = document.getElementById('pCaption').value.trim() || (file ? file.name.replace(/\.[^/.]+$/, '') : '');
+      const st = document.getElementById('photoStatus');
+      if (!file) return (st.textContent = '❌ Pehle image chunein.');
+
+      st.textContent = '⏳ Uploading...';
+      try {
+        let src = '', publicId = '';
+        if (isCloudinaryReady) {
+          const fd = new FormData();
+          fd.append('file', file);
+          fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+          fd.append('folder', CLOUDINARY_FOLDER);
+          const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, { method: 'POST', body: fd });
+          if (!res.ok) throw new Error('Cloudinary upload failed');
+          const data = await res.json();
+          src = data.secure_url;
+          publicId = data.public_id;
+        } else {
+          src = await new Promise((res, rej) => {
+            const r = new FileReader();
+            r.onload = () => res(r.result);
+            r.onerror = rej;
+            r.readAsDataURL(file);
+          });
+        }
+
+        if (isFirebaseReady && db) {
+          await addDoc(collection(db, 'srks_gallery'), { src, publicId, caption, createdAt: serverTimestamp() });
+        } else {
+          photos.unshift({ id: 'local_' + Date.now(), src, publicId, caption });
+          localStorage.setItem(K_PHOTOS, JSON.stringify(photos));
+          renderGallery();
+        }
+        document.getElementById('pFile').value = '';
+        document.getElementById('pCaption').value = '';
+        st.textContent = '✅ Photo uploaded!';
+      } catch (e) {
+        st.textContent = '❌ ' + e.message;
+      }
+    };
+
+    // Backup Export / Import
+    document.getElementById('exportBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify({ notices, photos, inquiries }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'srks-backup.json';
+      a.click();
+    };
+
+    document.getElementById('importFile').onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const data = JSON.parse(await file.text());
+      if (Array.isArray(data.notices)) { notices = data.notices; localStorage.setItem(K_NOTICES, JSON.stringify(notices)); }
+      if (Array.isArray(data.photos)) { photos = data.photos; localStorage.setItem(K_PHOTOS, JSON.stringify(photos)); }
+      renderNotices();
+      renderGallery();
+      document.getElementById('backupStatus').textContent = '✅ Backup imported!';
+    };
+
+    if (sessionStorage.getItem('srks_admin_logged') === 'true') {
+      setLoggedIn(true);
+      startListeners();
+    }
+  </script>
+</body>
+</html>
