@@ -504,12 +504,13 @@
 
   <script>
     const firebaseConfig = {
-      apiKey: "AIzaSyBcXBzkm819Bezx6uX4zW_GATx0Xqqzva4",
-      authDomain: "bsdlvic-portal.firebaseapp.com",
-      projectId: "bsdlvic-portal",
-      storageBucket: "bsdlvic-portal.firebasestorage.app",
-      messagingSenderId: "865936318782",
-      appId: "1:865936318782:web:e8bd3783968c97f0eccc6f"
+      apiKey: "AIzaSyDACCR0cdCi37MMtW8pdP-qjC4WsHyGyGiU",
+      authDomain: "srksintercollege-c8de2.firebaseapp.com",
+      projectId: "srksintercollege-c8de2",
+      storageBucket: "srksintercollege-c8de2.firebasestorage.app",
+      messagingSenderId: "71297430656",
+      appId: "1:71297430656:web:9438cb29ec354acbe72265",
+      measurementId: "G-71EV2VRCFL"
     };
 
     let db = null;
@@ -519,7 +520,15 @@
     } catch (e) {}
 
     // Tombstone set prevents Firestore onSnapshot race conditions from resurrecting reset attempts
-    const RESET_KEY = 'bsdlv_reset_ids';
+    const RESET_KEY = 'srks_exam_reset_ids';
+    const STORAGE_KEYS = {
+      students: 'srks_exam_students',
+      exams: 'srks_exam_exams',
+      results: 'srks_exam_results',
+      live: 'srks_exam_live',
+      lastSeen: 'srks_exam_last_seen_ms'
+    };
+
     let resetResultIds = new Set();
     try { resetResultIds = new Set(JSON.parse(localStorage.getItem(RESET_KEY) || '[]')); } catch (_) {}
 
@@ -581,18 +590,18 @@
 
     function loadLocal() {
       try {
-        state.students = JSON.parse(localStorage.getItem('bsdlv_students') || '[]');
-        state.exams = JSON.parse(localStorage.getItem('bsdlv_exams') || '[]');
-        state.results = (JSON.parse(localStorage.getItem('bsdlv_results') || '[]')).filter(r => !resetResultIds.has(r && r.id));
-        state.liveSessions = JSON.parse(localStorage.getItem('bsdlv_live') || '[]');
+        state.students = JSON.parse(localStorage.getItem(STORAGE_KEYS.students) || '[]');
+        state.exams = JSON.parse(localStorage.getItem(STORAGE_KEYS.exams) || '[]');
+        state.results = (JSON.parse(localStorage.getItem(STORAGE_KEYS.results) || '[]')).filter(r => !resetResultIds.has(r && r.id));
+        state.liveSessions = JSON.parse(localStorage.getItem(STORAGE_KEYS.live) || '[]');
       } catch (e) {}
     }
 
     function saveLocal() {
-      localStorage.setItem('bsdlv_students', JSON.stringify(state.students));
-      localStorage.setItem('bsdlv_exams', JSON.stringify(state.exams));
-      localStorage.setItem('bsdlv_results', JSON.stringify(state.results));
-      localStorage.setItem('bsdlv_live', JSON.stringify(state.liveSessions));
+      localStorage.setItem(STORAGE_KEYS.students, JSON.stringify(state.students));
+      localStorage.setItem(STORAGE_KEYS.exams, JSON.stringify(state.exams));
+      localStorage.setItem(STORAGE_KEYS.results, JSON.stringify(state.results));
+      localStorage.setItem(STORAGE_KEYS.live, JSON.stringify(state.liveSessions));
     }
 
     function mergeById(localArr, remoteArr) {
@@ -630,10 +639,10 @@
         } catch (_) {}
       }
       const effectiveNow = serverNow || localNow;
-      const prevSeen = Number(localStorage.getItem('bsdlv_last_seen_ms') || 0);
+      const prevSeen = Number(localStorage.getItem(STORAGE_KEYS.lastSeen) || 0);
       const clockTampered = !serverNow && prevSeen > 0 && (localNow + 120000 < prevSeen);
       if (!clockTampered) {
-        localStorage.setItem('bsdlv_last_seen_ms', String(Math.max(prevSeen, effectiveNow)));
+        localStorage.setItem(STORAGE_KEYS.lastSeen, String(Math.max(prevSeen, effectiveNow)));
       }
       trustedClockCache = { now: effectiveNow, clockTampered, fetchedAt: localNow };
       return { now: effectiveNow, clockTampered };
@@ -710,7 +719,7 @@
 
     async function hardReloadPortal() {
       showToast('Hard reloading portal...');
-      ['bsdlv_students', 'bsdlv_exams', 'bsdlv_results', 'bsdlv_live', RESET_KEY].forEach(k => localStorage.removeItem(k));
+      [STORAGE_KEYS.students, STORAGE_KEYS.exams, STORAGE_KEYS.results, STORAGE_KEYS.live, RESET_KEY].forEach(k => localStorage.removeItem(k));
       if (window.caches && caches.keys) {
         try {
           const keys = await caches.keys();
@@ -735,7 +744,7 @@
     async function resetStudentBrowserCache() {
       const ok = await askConfirm('Reset browser cache for this portal? Fresh data will load from server.');
       if (!ok) return;
-      ['bsdlv_students', 'bsdlv_exams', 'bsdlv_results', 'bsdlv_live', RESET_KEY].forEach(k => localStorage.removeItem(k));
+      [STORAGE_KEYS.students, STORAGE_KEYS.exams, STORAGE_KEYS.results, STORAGE_KEYS.live, RESET_KEY].forEach(k => localStorage.removeItem(k));
       resetResultIds = new Set();
       state.results = [];
       state.liveSessions = [];
@@ -1105,7 +1114,7 @@
     }
 
     function adminLogin() {
-      if (document.getElementById('adminIdInput').value.trim() === 'admin' && document.getElementById('adminPassInput').value.trim() === 'bsdlv123') {
+      if (document.getElementById('adminIdInput').value.trim() === 'admin' && document.getElementById('adminPassInput').value.trim() === 'srks1586') {
         isAdminLoggedIn = true;
         document.getElementById('adminLoginCard').classList.add('hidden');
         document.getElementById('adminDashboard').classList.remove('hidden');
@@ -1326,7 +1335,7 @@
 
     function backupJson() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'bsdlv_exam_backup.json'; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'srks_exam_backup.json'; a.click();
     }
 
     function restoreJson(event) {
