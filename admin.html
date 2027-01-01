@@ -264,15 +264,13 @@
       measurementId: "G-71EV2VRCFL"
     };
 
-    const CLOUDINARY_CLOUD_NAME = "YOUR_CLOUD_NAME";
-    const CLOUDINARY_UPLOAD_PRESET = "YOUR_UNSIGNED_PRESET";
+    const CLOUDINARY_CLOUD_NAME = "pemsnxf8";
+    const CLOUDINARY_UPLOAD_PRESET = "srks_gallery_preset";
     const CLOUDINARY_ROOT_FOLDER = "srks_gallery";
     const CLOUDINARY_DELETE_WORKER_URL = "https://srks-delete.yourname.workers.dev";
 
     const isFirebaseReady = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
-    const isCloudinaryReady =
-      CLOUDINARY_CLOUD_NAME && !CLOUDINARY_CLOUD_NAME.startsWith("YOUR_") &&
-      CLOUDINARY_UPLOAD_PRESET && !CLOUDINARY_UPLOAD_PRESET.startsWith("YOUR_");
+    const isCloudinaryReady = Boolean(CLOUDINARY_CLOUD_NAME && CLOUDINARY_UPLOAD_PRESET);
 
     let db = null;
     if (isFirebaseReady) {
