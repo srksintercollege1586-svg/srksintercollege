@@ -255,12 +255,13 @@
     const ADMIN_PASS = 'srks1586';
 
     const FIREBASE_CONFIG = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyDACCR0cdCi37MMtW8pdP-qjC4WsHyGyGiU",
+      authDomain: "srksintercollege-c8de2.firebaseapp.com",
+      projectId: "srksintercollege-c8de2",
+      storageBucket: "srksintercollege-c8de2.firebasestorage.app",
+      messagingSenderId: "71297430656",
+      appId: "1:71297430656:web:9438cb29ec354acbe72265",
+      measurementId: "G-71EV2VRCFL"
     };
 
     const CLOUDINARY_CLOUD_NAME = "YOUR_CLOUD_NAME";
@@ -268,7 +269,7 @@
     const CLOUDINARY_ROOT_FOLDER = "srks_gallery";
     const CLOUDINARY_DELETE_WORKER_URL = "https://srks-delete.yourname.workers.dev";
 
-    const isFirebaseReady = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
+    const isFirebaseReady = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
     const isCloudinaryReady =
       CLOUDINARY_CLOUD_NAME && !CLOUDINARY_CLOUD_NAME.startsWith("YOUR_") &&
       CLOUDINARY_UPLOAD_PRESET && !CLOUDINARY_UPLOAD_PRESET.startsWith("YOUR_");
