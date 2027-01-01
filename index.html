@@ -81,15 +81,13 @@
     nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 0.9rem; font-weight: 600; }
     nav a { color: #eff6ff; transition: color 0.2s; }
     nav a:hover { color: #fdba74; }
-    .admin-nav-btn {
+    .admin-nav-link {
       background: var(--accent);
       color: var(--white);
-      border: none;
       padding: 6px 12px;
       border-radius: 6px;
       font-weight: 700;
       font-size: 0.84rem;
-      cursor: pointer;
     }
 
     /* Hero Section */
@@ -134,7 +132,6 @@
     .btn-outline { border: 1.5px solid var(--white); color: var(--white); background: transparent; }
     .btn-wa { background: #16a34a; color: var(--white); }
     .btn-call { background: var(--primary); color: var(--white); }
-    .btn-danger { background: #dc2626; color: var(--white); padding: 4px 10px; font-size: 0.78rem; border-radius: 5px; border: none; cursor: pointer; }
 
     /* Hero Quick Connect Card */
     .quick-card {
@@ -200,6 +197,13 @@
       display: flex; align-items: center; justify-content: space-between;
       border-bottom: 3px solid var(--accent);
     }
+    .sync-pill {
+      font-size: 0.78rem;
+      background: rgba(255,255,255,0.16);
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #fed7aa;
+    }
     .notice-list { list-style: none; padding: 16px 20px; }
     .notice-item {
       display: flex; gap: 14px; align-items: flex-start;
@@ -218,13 +222,35 @@
       font-weight: 700; padding: 1px 6px; border-radius: 999px; margin-left: 6px; vertical-align: middle;
     }
 
-    /* Photo Gallery */
+    /* Photo Gallery & Folder Filter */
+    .folder-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .folder-chip {
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .folder-chip.active {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
     .gallery-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
     }
     .photo-card {
       background: var(--white); border-radius: 10px; overflow: hidden;
-      border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); position: relative;
+      border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
     .photo-frame {
       width: 100%; height: 185px; background: linear-gradient(135deg, #dbeafe, #eff6ff);
@@ -232,10 +258,18 @@
       color: var(--primary); font-weight: 700; font-size: 0.92rem; text-align: center; padding: 10px; overflow: hidden;
     }
     .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .photo-caption {
-      padding: 10px 12px; font-size: 0.88rem; font-weight: 600; color: var(--primary);
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    .photo-meta { padding: 10px 12px; }
+    .photo-folder-tag {
+      display: inline-block;
+      background: #ffedd5;
+      color: #9a3412;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
     }
+    .photo-caption { font-size: 0.9rem; font-weight: 700; color: var(--primary); }
 
     /* Facilities Grid */
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
@@ -268,28 +302,6 @@
       padding: 10px 12px; background: #f1f5f9; border-radius: 8px; margin-bottom: 10px;
     }
     .map-frame { margin-top: 16px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
-
-    /* Admin Modal */
-    .modal-overlay {
-      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
-      z-index: 999; align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal-box {
-      background: var(--white); width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
-      border-radius: 14px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border-top: 5px solid var(--accent);
-    }
-    .modal-head {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;
-      border-bottom: 1px solid var(--border); padding-bottom: 10px;
-    }
-    .modal-head h3 { color: var(--primary); font-size: 1.2rem; }
-    .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: #64748b; }
-    .admin-section {
-      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 14px;
-    }
-    .admin-section h4 { color: var(--primary); margin-bottom: 10px; font-size: 1rem; }
-    .error-msg { color: #dc2626; font-size: 0.88rem; font-weight: 600; margin-bottom: 10px; display: none; }
 
     /* Footer */
     footer {
@@ -339,7 +351,7 @@
         <a href="#facilities">Facilities</a>
         <a href="#admission">Admission</a>
         <a href="#contact">Reach Us</a>
-        <button class="admin-nav-btn" id="openAdminBtn">🔒 Admin</button>
+        <a href="admin.html" class="admin-nav-link">🔒 Admin Panel</a>
       </nav>
     </div>
   </header>
@@ -425,7 +437,7 @@
     <div class="notice-board">
       <div class="notice-board-header">
         <span>📌 Important Notices &amp; Circulars</span>
-        <span style="font-size:0.84rem; font-weight:500; color:#fed7aa;">Session 2027–28</span>
+        <span class="sync-pill" id="syncStatus">Local Mode</span>
       </div>
       <ul class="notice-list" id="noticeList"></ul>
     </div>
@@ -437,6 +449,7 @@
       <h2>Photo Gallery</h2>
       <p>Campus memories, events, and student activities</p>
     </div>
+    <div class="folder-bar" id="folderFilterBar"></div>
     <div class="gallery-grid" id="galleryGrid"></div>
   </section>
 
@@ -550,232 +563,147 @@
     <p style="margin-top:8px; font-size:0.83rem; opacity:0.85;">© 2027 Shri Rajkumar Singh Inter College. All Rights Reserved.</p>
   </footer>
 
-  <!-- Admin Login & Dashboard Modal -->
-  <div class="modal-overlay" id="adminModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="modalTitle">🔒 Admin Login</h3>
-        <button class="close-btn" id="closeAdminBtn" aria-label="Close">×</button>
-      </div>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
-      <!-- Login Form -->
-      <div id="adminLoginView">
-        <p style="font-size:0.88rem; color:#475569; margin-bottom:12px;">
-          Notices aur Gallery Photos manage karne ke liye login karein.
-        </p>
-        <div class="error-msg" id="loginError">❌ Galat Admin ID ya Password!</div>
-        <label for="adminUser">Admin ID</label>
-        <input type="text" id="adminUser" placeholder="Enter Admin ID" />
-        <label for="adminPass">Password</label>
-        <input type="password" id="adminPass" placeholder="Enter Password" />
-        <button class="btn btn-accent" style="width:100%;" id="loginSubmitBtn">Login</button>
-      </div>
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
 
-      <!-- Logged-in Dashboard -->
-      <div id="adminDashboardView" style="display:none;">
-        <div class="admin-section">
-          <h4>📌 Add New Notice</h4>
-          <label for="noticeTitle">Notice Title</label>
-          <input type="text" id="noticeTitle" placeholder="e.g. Winter Vacation Notice" />
-          <label for="noticeDesc">Notice Details</label>
-          <textarea id="noticeDesc" rows="2" placeholder="Notice ka poora vivaran..."></textarea>
-          <button class="btn btn-call" style="width:100%;" id="addNoticeBtn">Publish Notice</button>
-        </div>
+    const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
+    let db = null;
+    if (isFirebaseConfigured) {
+      db = getFirestore(initializeApp(FIREBASE_CONFIG));
+      document.getElementById('syncStatus').textContent = '🟢 Live Firestore';
+    }
 
-        <div class="admin-section">
-          <h4>🖼️ Add Photo to Gallery</h4>
-          <label for="photoCaption">Photo Caption</label>
-          <input type="text" id="photoCaption" placeholder="e.g. Republic Day Celebration" />
-          <label for="adminPhotoFile">Select Photo</label>
-          <input type="file" id="adminPhotoFile" accept="image/*" />
-          <button class="btn btn-wa" style="width:100%;" id="addPhotoBtn">Upload Photo to Gallery</button>
-        </div>
-
-        <button class="btn btn-danger" style="width:100%; padding:10px; font-size:0.92rem;" id="logoutBtn">Logout Admin</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // ====== ADMIN CREDENTIALS (Yahan se badal sakte hain) ======
-    const ADMIN_USER = 'admin';
-    const ADMIN_PASS = 'srks1586';
     const STORAGE_NOTICES = 'srks_notices_v1';
     const STORAGE_PHOTOS = 'srks_photos_v1';
+    const STORAGE_INQ = 'srks_inquiries_v1';
+    const DEFAULT_FOLDERS = ['School Campus', 'Morning Assembly', 'Annual Function', 'Sports & Activities'];
 
-    let isAdmin = sessionStorage.getItem('srks_admin_logged') === 'true';
+    let activeFolder = 'All';
+    let noticesCache = [];
+    let photosCache = [];
 
-    // Default Notices
     const defaultNotices = [
-      {
-        date: '01 Jan 2027',
-        title: 'Admissions Open for Session 2027–28',
-        desc: 'Registration forms for Nursery to Class 12 are available at the school office between 8:00 AM and 2:00 PM.',
-        isNew: true
-      },
-      {
-        date: '20 Dec 2026',
-        title: 'Board Exam Practical & Revision Classes',
-        desc: 'Regular attendance is mandatory for Class 10 and Class 12 students during pre-board and practical sessions.',
-        isNew: false
-      },
-      {
-        date: '10 Dec 2026',
-        title: 'Parent-Teacher Meeting (PTM)',
-        desc: 'Parents are requested to visit the campus on the last Saturday of every month to review student progress.',
-        isNew: false
-      }
+      { id: 'd1', date: '01 Jan 2027', title: 'Admissions Open for Session 2027–28', desc: 'Registration forms for Nursery to Class 12 are available at the school office between 8:00 AM and 2:00 PM.', isNew: true },
+      { id: 'd2', date: '20 Dec 2026', title: 'Board Exam Practical & Revision Classes', desc: 'Regular attendance is mandatory for Class 10 and Class 12 students during pre-board and practical sessions.', isNew: false },
+      { id: 'd3', date: '10 Dec 2026', title: 'Parent-Teacher Meeting (PTM)', desc: 'Parents are requested to visit the campus on the last Saturday of every month to review student progress.', isNew: false }
     ];
 
-    // Default Gallery
     const defaultPhotos = [
-      { src: 'gallery1.jpg', caption: 'School Campus', fallback: '🏫 School Campus' },
-      { src: 'gallery2.jpg', caption: 'Morning Assembly', fallback: '🙏 Morning Assembly' },
-      { src: 'gallery3.jpg', caption: 'Annual Function', fallback: '🎉 Annual Function' },
-      { src: 'gallery4.jpg', caption: 'Sports & Activities', fallback: '🏆 Sports & Activities' }
+      { id: 'p1', src: 'gallery1.jpg', folder: 'School Campus', caption: 'School Campus', fallback: '🏫 School Campus' },
+      { id: 'p2', src: 'gallery2.jpg', folder: 'Morning Assembly', caption: 'Morning Assembly', fallback: '🙏 Morning Assembly' },
+      { id: 'p3', src: 'gallery3.jpg', folder: 'Annual Function', caption: 'Annual Function', fallback: '🎉 Annual Function' },
+      { id: 'p4', src: 'gallery4.jpg', folder: 'Sports & Activities', caption: 'Sports & Activities', fallback: '🏆 Sports & Activities' }
     ];
-
-    function getNotices() {
-      const saved = localStorage.getItem(STORAGE_NOTICES);
-      return saved ? JSON.parse(saved) : defaultNotices;
-    }
-    function getPhotos() {
-      const saved = localStorage.getItem(STORAGE_PHOTOS);
-      return saved ? JSON.parse(saved) : defaultPhotos;
-    }
 
     function renderNotices() {
       const list = document.getElementById('noticeList');
-      const notices = getNotices();
-      list.innerHTML = notices.map((n, idx) => `
+      list.innerHTML = noticesCache.map(n => `
         <li class="notice-item">
-          <span class="notice-date">${n.date}</span>
+          <span class="notice-date">${n.date || ''}</span>
           <div class="notice-body">
             <strong>${n.title} ${n.isNew ? '<span class="new-pill">NEW</span>' : ''}</strong>
             <p>${n.desc}</p>
           </div>
-          ${isAdmin ? `<button class="btn-danger" onclick="deleteNotice(${idx})">Delete</button>` : ''}
         </li>
       `).join('');
     }
 
+    function renderFolderChips() {
+      const bar = document.getElementById('folderFilterBar');
+      const found = new Set([...DEFAULT_FOLDERS, ...photosCache.map(p => p.folder || 'School Campus')]);
+      const folders = ['All', ...found];
+      bar.innerHTML = folders.map(f => `
+        <button class="folder-chip ${activeFolder === f ? 'active' : ''}" data-folder="${f}">${f}</button>
+      `).join('');
+      bar.querySelectorAll('[data-folder]').forEach(btn => {
+        btn.onclick = () => {
+          activeFolder = btn.getAttribute('data-folder');
+          renderFolderChips();
+          renderGallery();
+        };
+      });
+    }
+
     function renderGallery() {
+      renderFolderChips();
       const grid = document.getElementById('galleryGrid');
-      const photos = getPhotos();
-      grid.innerHTML = photos.map((p, idx) => `
+      const visible = activeFolder === 'All'
+        ? photosCache
+        : photosCache.filter(p => (p.folder || 'School Campus') === activeFolder);
+
+      grid.innerHTML = visible.map(p => `
         <div class="photo-card">
           <div class="photo-frame">
-            <img src="${p.src}" alt="${p.caption}" onerror="this.style.display='none'; this.parentElement.textContent='${p.fallback || p.caption}';" />
+            <img src="${p.src}" alt="${p.caption}" loading="lazy" onerror="this.style.display='none'; this.parentElement.textContent='${p.fallback || p.caption}';" />
           </div>
-          <div class="photo-caption">
-            <span>${p.caption}</span>
-            ${isAdmin ? `<button class="btn-danger" onclick="deletePhoto(${idx})">✕</button>` : ''}
+          <div class="photo-meta">
+            <span class="photo-folder-tag">📁 ${p.folder || 'School Campus'}</span>
+            <div class="photo-caption">${p.caption}</div>
           </div>
         </div>
       `).join('');
     }
 
-    window.deleteNotice = function(idx) {
-      const notices = getNotices();
-      notices.splice(idx, 1);
-      localStorage.setItem(STORAGE_NOTICES, JSON.stringify(notices));
-      renderNotices();
-    };
-
-    window.deletePhoto = function(idx) {
-      const photos = getPhotos();
-      photos.splice(idx, 1);
-      localStorage.setItem(STORAGE_PHOTOS, JSON.stringify(photos));
-      renderGallery();
-    };
-
-    function updateAdminUI() {
-      document.getElementById('openAdminBtn').textContent = isAdmin ? '✅ Admin Panel' : '🔒 Admin';
-      document.getElementById('adminLoginView').style.display = isAdmin ? 'none' : 'block';
-      document.getElementById('adminDashboardView').style.display = isAdmin ? 'block' : 'none';
-      document.getElementById('modalTitle').textContent = isAdmin ? '⚙️ Admin Dashboard' : '🔒 Admin Login';
-      renderNotices();
-      renderGallery();
+    function initDataListeners() {
+      if (isFirebaseConfigured && db) {
+        onSnapshot(query(collection(db, 'srks_notices'), orderBy('createdAt', 'desc')), snap => {
+          noticesCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderNotices();
+        });
+        onSnapshot(query(collection(db, 'srks_gallery'), orderBy('createdAt', 'desc')), snap => {
+          photosCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderGallery();
+        });
+      } else {
+        noticesCache = JSON.parse(localStorage.getItem(STORAGE_NOTICES) || 'null') || defaultNotices;
+        photosCache = JSON.parse(localStorage.getItem(STORAGE_PHOTOS) || 'null') || defaultPhotos;
+        renderNotices();
+        renderGallery();
+      }
     }
 
-    // Modal Controls
-    const adminModal = document.getElementById('adminModal');
-    document.getElementById('openAdminBtn').onclick = () => {
-      document.getElementById('loginError').style.display = 'none';
-      adminModal.classList.add('open');
-    };
-    document.getElementById('closeAdminBtn').onclick = () => adminModal.classList.remove('open');
-
-    // Login
-    document.getElementById('loginSubmitBtn').onclick = () => {
-      const u = document.getElementById('adminUser').value.trim();
-      const p = document.getElementById('adminPass').value.trim();
-      if (u === ADMIN_USER && p === ADMIN_PASS) {
-        isAdmin = true;
-        sessionStorage.setItem('srks_admin_logged', 'true');
-        document.getElementById('adminUser').value = '';
-        document.getElementById('adminPass').value = '';
-        updateAdminUI();
-      } else {
-        document.getElementById('loginError').style.display = 'block';
-      }
-    };
-
-    // Logout
-    document.getElementById('logoutBtn').onclick = () => {
-      isAdmin = false;
-      sessionStorage.removeItem('srks_admin_logged');
-      updateAdminUI();
-      adminModal.classList.remove('open');
-    };
-
-    // Add Notice
-    document.getElementById('addNoticeBtn').onclick = () => {
-      const title = document.getElementById('noticeTitle').value.trim();
-      const desc = document.getElementById('noticeDesc').value.trim();
-      if (!title || !desc) return alert('Notice title aur details dono bharein.');
-      const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-      const notices = getNotices();
-      notices.unshift({ date: today, title, desc, isNew: true });
-      localStorage.setItem(STORAGE_NOTICES, JSON.stringify(notices));
-      document.getElementById('noticeTitle').value = '';
-      document.getElementById('noticeDesc').value = '';
-      renderNotices();
-      alert('✅ Notice publish ho gaya!');
-    };
-
-    // Add Photo
-    document.getElementById('addPhotoBtn').onclick = () => {
-      const fileInput = document.getElementById('adminPhotoFile');
-      const captionInput = document.getElementById('photoCaption');
-      const file = fileInput.files[0];
-      if (!file) return alert('Pehle koi photo select karein.');
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        const photos = getPhotos();
-        photos.unshift({
-          src: evt.target.result,
-          caption: captionInput.value.trim() || file.name.replace(/\.[^/.]+$/, ''),
-          fallback: '📷 Photo'
-        });
-        localStorage.setItem(STORAGE_PHOTOS, JSON.stringify(photos));
-        fileInput.value = '';
-        captionInput.value = '';
-        renderGallery();
-        alert('✅ Photo gallery mein add ho gayi!');
-      };
-      reader.readAsDataURL(file);
-    };
-
-    // Inquiry Form Confirmation
-    document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+    document.getElementById('inquiryForm').addEventListener('submit', async function(e) {
       e.preventDefault();
+      const inquiry = {
+        id: 'inq_' + Date.now(),
+        studentName: document.getElementById('studentName').value.trim(),
+        className: document.getElementById('classSelect').value,
+        parentPhone: document.getElementById('parentPhone').value.trim(),
+        message: document.getElementById('message').value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      let savedToCloud = false;
+      if (isFirebaseConfigured && db) {
+        try {
+          await addDoc(collection(db, 'srks_inquiries'), { ...inquiry, createdAt: serverTimestamp() });
+          savedToCloud = true;
+        } catch (_) {}
+      }
+
+      if (!savedToCloud) {
+        const existing = JSON.parse(localStorage.getItem(STORAGE_INQ) || '[]');
+        existing.unshift(inquiry);
+        localStorage.setItem(STORAGE_INQ, JSON.stringify(existing));
+      }
+
       document.getElementById('successMsg').style.display = 'block';
       this.reset();
     });
 
-    // Initial Render
-    updateAdminUI();
+    initDataListeners();
   </script>
 </body>
 </html>
