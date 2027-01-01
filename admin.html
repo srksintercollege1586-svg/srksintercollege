@@ -267,7 +267,7 @@
     const CLOUDINARY_CLOUD_NAME = "pemsnxf8";
     const CLOUDINARY_UPLOAD_PRESET = "srks_gallery_preset";
     const CLOUDINARY_ROOT_FOLDER = "srks_gallery";
-    const CLOUDINARY_DELETE_WORKER_URL = "https://srks-delete.yourname.workers.dev";
+    const CLOUDINARY_DELETE_WORKER_URL = "https://srks-delete.srksintercollege1586.workers.dev";
 
     const isFirebaseReady = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
     const isCloudinaryReady = Boolean(CLOUDINARY_CLOUD_NAME && CLOUDINARY_UPLOAD_PRESET);
@@ -400,7 +400,7 @@
         b.onclick = async () => {
           const id = b.getAttribute('data-del-p');
           const item = photos.find(x => String(x.id) === String(id));
-          if (item?.publicId && CLOUDINARY_DELETE_WORKER_URL && !CLOUDINARY_DELETE_WORKER_URL.includes('yourname')) {
+          if (item?.publicId && CLOUDINARY_DELETE_WORKER_URL) {
             try {
               await fetch(CLOUDINARY_DELETE_WORKER_URL, {
                 method: 'POST',
