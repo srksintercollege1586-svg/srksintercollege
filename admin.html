@@ -31,7 +31,7 @@
       border-bottom: 4px solid var(--accent);
     }
     .head-wrap {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: auto;
       display: flex;
       align-items: center;
@@ -39,18 +39,10 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand img {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: var(--white);
-      border: 2px solid var(--accent);
+      width: 48px; height: 48px; border-radius: 50%;
+      object-fit: cover; background: var(--white); border: 2px solid var(--accent);
     }
     .brand-lines { text-align: center; line-height: 1.2; }
     .brand-lines .hi { font-weight: 800; font-size: 1.08rem; }
@@ -64,17 +56,10 @@
       color: #ffedd5;
     }
     .btn {
-      border: none;
-      border-radius: 7px;
-      padding: 9px 14px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      color: var(--white);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      border: none; border-radius: 7px; padding: 9px 14px;
+      font-weight: 700; font-size: 0.88rem; cursor: pointer;
+      color: var(--white); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
     }
     .btn-primary { background: var(--primary); }
     .btn-accent { background: var(--accent); }
@@ -83,68 +68,47 @@
     .btn-ghost { background: rgba(255,255,255,0.16); }
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
-    .container { max-width: 1120px; margin: 24px auto; padding: 0 16px; }
+    .container { max-width: 1140px; margin: 24px auto; padding: 0 16px; }
     .card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 10px rgba(15,23,42,0.05);
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(15,23,42,0.05);
     }
     .card h2 {
-      color: var(--primary);
-      font-size: 1.15rem;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #ffedd5;
+      color: var(--primary); font-size: 1.15rem; margin-bottom: 12px;
+      padding-bottom: 8px; border-bottom: 2px solid #ffedd5;
     }
     .login-card { max-width: 420px; margin: 48px auto; }
     label { display: block; font-size: 0.86rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
-    input, textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      margin-bottom: 12px;
+    input, select, textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border);
+      border-radius: 7px; font-family: inherit; font-size: 0.92rem; margin-bottom: 12px;
+      background: #fff;
     }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .tab-btn {
-      background: var(--white);
-      color: var(--primary);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--white); color: var(--primary); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer;
     }
     .tab-btn.active { background: var(--primary); color: var(--white); border-color: var(--primary); }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
     .list-item {
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;
+      margin-bottom: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
       background: #f8fafc;
     }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 14px;
+    .folder-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .folder-chip {
+      border: 1px solid var(--border); background: #f8fafc; color: var(--primary);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
-    .photo-box {
-      border: 1px solid #e2e8f0;
-      border-radius: 9px;
-      overflow: hidden;
-      background: #fff;
+    .folder-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+    .photo-box { border: 1px solid #e2e8f0; border-radius: 9px; overflow: hidden; background: #fff; }
+    .photo-box img { width: 100%; height: 145px; object-fit: cover; display: block; }
+    .photo-folder-tag {
+      font-size: 0.72rem; font-weight: 700; color: #9a3412; background: #ffedd5;
+      padding: 2px 7px; border-radius: 999px; display: inline-block; margin-bottom: 4px;
     }
-    .photo-box img { width: 100%; height: 150px; object-fit: cover; display: block; }
     .photo-meta { padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 600; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
@@ -187,8 +151,8 @@
     <div id="dashboard" style="display:none;">
       <div class="tabs">
         <button class="tab-btn active" data-tab="noticesTab">📌 Notices</button>
-        <button class="tab-btn" data-tab="galleryTab">🖼️ Gallery (Cloudinary)</button>
-        <button class="tab-btn" data-tab="inquiriesTab">📋 Inquiries</button>
+        <button class="tab-btn" data-tab="galleryTab">📁 Gallery Folders</button>
+        <button class="tab-btn" data-tab="inquiriesTab">📋 Inquiries (<span id="inqCount">0</span>)</button>
         <button class="tab-btn" data-tab="backupTab">💾 Backup</button>
       </div>
 
@@ -215,16 +179,31 @@
       <div id="galleryTab" class="tab-panel" style="display:none;">
         <div class="grid-2">
           <div class="card">
-            <h2>Upload Photo to Cloudinary</h2>
+            <h2>Upload Photo to Folder</h2>
+            <label for="pFolder">Folder / Album</label>
+            <select id="pFolder">
+              <option value="School Campus">School Campus</option>
+              <option value="Morning Assembly">Morning Assembly</option>
+              <option value="Annual Function">Annual Function</option>
+              <option value="Sports & Activities">Sports &amp; Activities</option>
+              <option value="__custom__">+ Custom Folder Name</option>
+            </select>
+            <div id="customFolderWrap" style="display:none;">
+              <label for="pCustomFolder">Custom Folder Name</label>
+              <input type="text" id="pCustomFolder" placeholder="e.g. Independence Day" />
+            </div>
+
             <label for="pCaption">Caption</label>
             <input type="text" id="pCaption" placeholder="e.g. Annual Sports Day" />
             <label for="pFile">Select Image</label>
             <input type="file" id="pFile" accept="image/*" />
-            <button class="btn btn-success" style="width:100%;" id="uploadPhotoBtn">Upload &amp; Save</button>
+            <button class="btn btn-success" style="width:100%;" id="uploadPhotoBtn">Upload to Selected Folder</button>
             <div class="status" id="photoStatus"></div>
           </div>
+
           <div class="card">
-            <h2>Gallery Photos (Delete = Worker + Firestore)</h2>
+            <h2>Folders &amp; Photos</h2>
+            <div class="folder-bar" id="folderFilterBar"></div>
             <div class="gallery-grid" id="galleryList"></div>
           </div>
         </div>
@@ -237,7 +216,7 @@
           <div style="overflow-x:auto;">
             <table>
               <thead>
-                <tr><th>Student</th><th>Class</th><th>Phone</th><th>Message</th></tr>
+                <tr><th>Student</th><th>Class</th><th>Phone</th><th>Message</th><th>Action</th></tr>
               </thead>
               <tbody id="inquiryRows"></tbody>
             </table>
@@ -250,7 +229,7 @@
         <div class="card">
           <h2>Local JSON Backup / Restore</h2>
           <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">
-            Firestore configure hone tak ya offline backup ke liye notices aur gallery ka JSON export/import karein.
+            Notices, gallery photos aur admission inquiries ka backup export/import karein.
           </p>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
             <button class="btn btn-primary" id="exportBtn">Download JSON Backup</button>
@@ -286,7 +265,7 @@
 
     const CLOUDINARY_CLOUD_NAME = "YOUR_CLOUD_NAME";
     const CLOUDINARY_UPLOAD_PRESET = "YOUR_UNSIGNED_PRESET";
-    const CLOUDINARY_FOLDER = "srks_gallery";
+    const CLOUDINARY_ROOT_FOLDER = "srks_gallery";
     const CLOUDINARY_DELETE_WORKER_URL = "https://srks-delete.yourname.workers.dev";
 
     const isFirebaseReady = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("YOUR_");
@@ -304,9 +283,16 @@
     const K_PHOTOS = 'srks_photos_v1';
     const K_INQ = 'srks_inquiries_v1';
 
+    const DEFAULT_FOLDERS = ['School Campus', 'Morning Assembly', 'Annual Function', 'Sports & Activities'];
+    let activeFolder = 'All';
+
     let notices = [];
     let photos = [];
     let inquiries = [];
+
+    function slugFolder(name) {
+      return (name || 'General').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'general';
+    }
 
     // Tabs
     document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -317,6 +303,12 @@
         document.getElementById(btn.dataset.tab).style.display = 'block';
       };
     });
+
+    // Custom Folder Toggle
+    const pFolderEl = document.getElementById('pFolder');
+    pFolderEl.onchange = () => {
+      document.getElementById('customFolderWrap').style.display = pFolderEl.value === '__custom__' ? 'block' : 'none';
+    };
 
     // Auth
     function setLoggedIn(state) {
@@ -340,7 +332,7 @@
 
     document.getElementById('logoutBtn').onclick = () => setLoggedIn(false);
 
-    // Renderers
+    // Render Notices
     function renderNotices() {
       const el = document.getElementById('noticesList');
       el.innerHTML = notices.length ? notices.map(n => `
@@ -355,7 +347,7 @@
 
       el.querySelectorAll('[data-del-n]').forEach(b => {
         b.onclick = async () => {
-          const id = b.dataset.del-n;
+          const id = b.getAttribute('data-del-n');
           if (isFirebaseReady && db && !String(id).startsWith('local_')) {
             await deleteDoc(doc(db, 'srks_notices', id));
           } else {
@@ -367,21 +359,47 @@
       });
     }
 
+    // Render Folder Filter Chips
+    function renderFolderChips() {
+      const bar = document.getElementById('folderFilterBar');
+      const foundFolders = new Set([...DEFAULT_FOLDERS, ...photos.map(p => p.folder || 'School Campus')]);
+      const folders = ['All', ...foundFolders];
+      bar.innerHTML = folders.map(f => `
+        <button class="folder-chip ${activeFolder === f ? 'active' : ''}" data-folder="${f}">${f}</button>
+      `).join('');
+      bar.querySelectorAll('[data-folder]').forEach(chip => {
+        chip.onclick = () => {
+          activeFolder = chip.getAttribute('data-folder');
+          renderFolderChips();
+          renderGallery();
+        };
+      });
+    }
+
+    // Render Gallery
     function renderGallery() {
+      renderFolderChips();
       const el = document.getElementById('galleryList');
-      el.innerHTML = photos.length ? photos.map(p => `
+      const visible = activeFolder === 'All'
+        ? photos
+        : photos.filter(p => (p.folder || 'School Campus') === activeFolder);
+
+      el.innerHTML = visible.length ? visible.map(p => `
         <div class="photo-box">
           <img src="${p.src}" alt="${p.caption}" />
           <div class="photo-meta">
-            <span>${p.caption}</span>
+            <div>
+              <span class="photo-folder-tag">📁 ${p.folder || 'School Campus'}</span><br />
+              <span>${p.caption}</span>
+            </div>
             <button class="btn btn-danger btn-sm" data-del-p="${p.id}">✕</button>
           </div>
         </div>
-      `).join('') : '<p style="color:var(--muted);">Koi photo nahi hai.</p>';
+      `).join('') : '<p style="color:var(--muted);">Is folder mein koi photo nahi hai.</p>';
 
       el.querySelectorAll('[data-del-p]').forEach(b => {
         b.onclick = async () => {
-          const id = b.dataset.delP;
+          const id = b.getAttribute('data-del-p');
           const item = photos.find(x => String(x.id) === String(id));
           if (item?.publicId && CLOUDINARY_DELETE_WORKER_URL && !CLOUDINARY_DELETE_WORKER_URL.includes('yourname')) {
             try {
@@ -403,7 +421,9 @@
       });
     }
 
+    // Render Inquiries
     function renderInquiries() {
+      document.getElementById('inqCount').textContent = inquiries.length;
       const tb = document.getElementById('inquiryRows');
       tb.innerHTML = inquiries.length ? inquiries.map(i => `
         <tr>
@@ -411,8 +431,29 @@
           <td>${i.className || ''}</td>
           <td>${i.parentPhone || ''}</td>
           <td>${i.message || '-'}</td>
+          <td><button class="btn btn-danger btn-sm" data-del-i="${i.id}">Delete</button></td>
         </tr>
-      `).join('') : '<tr><td colspan="4" style="color:var(--muted);">Koi inquiry nahi hai.</td></tr>';
+      `).join('') : '<tr><td colspan="5" style="color:var(--muted);">Koi inquiry nahi hai.</td></tr>';
+
+      tb.querySelectorAll('[data-del-i]').forEach(b => {
+        b.onclick = async () => {
+          const id = b.getAttribute('data-del-i');
+          if (isFirebaseReady && db && !String(id).startsWith('inq_')) {
+            await deleteDoc(doc(db, 'srks_inquiries', id));
+          }
+          inquiries = inquiries.filter(x => String(x.id) !== String(id));
+          localStorage.setItem(K_INQ, JSON.stringify(inquiries));
+          renderInquiries();
+        };
+      });
+    }
+
+    function mergeLocalAndCloudInquiries(cloudDocs) {
+      const localDocs = JSON.parse(localStorage.getItem(K_INQ) || '[]');
+      const map = new Map();
+      cloudDocs.forEach(d => map.set(d.id, d));
+      localDocs.forEach(d => { if (!map.has(d.id)) map.set(d.id, d); });
+      return Array.from(map.values());
     }
 
     function startListeners() {
@@ -426,7 +467,11 @@
           renderGallery();
         });
         onSnapshot(query(collection(db, 'srks_inquiries'), orderBy('createdAt', 'desc')), s => {
-          inquiries = s.docs.map(d => ({ id: d.id, ...d.data() }));
+          const cloudDocs = s.docs.map(d => ({ id: d.id, ...d.data() }));
+          inquiries = mergeLocalAndCloudInquiries(cloudDocs);
+          renderInquiries();
+        }, () => {
+          inquiries = JSON.parse(localStorage.getItem(K_INQ) || '[]');
           renderInquiries();
         });
       } else {
@@ -463,18 +508,23 @@
     // Upload Photo
     document.getElementById('uploadPhotoBtn').onclick = async () => {
       const file = document.getElementById('pFile').files[0];
+      const selectedFolder = pFolderEl.value === '__custom__'
+        ? (document.getElementById('pCustomFolder').value.trim() || 'General')
+        : pFolderEl.value;
       const caption = document.getElementById('pCaption').value.trim() || (file ? file.name.replace(/\.[^/.]+$/, '') : '');
       const st = document.getElementById('photoStatus');
       if (!file) return (st.textContent = '❌ Pehle image chunein.');
 
-      st.textContent = '⏳ Uploading...';
+      st.textContent = `⏳ Uploading to "${selectedFolder}"...`;
       try {
         let src = '', publicId = '';
+        const cloudFolder = `${CLOUDINARY_ROOT_FOLDER}/${slugFolder(selectedFolder)}`;
+
         if (isCloudinaryReady) {
           const fd = new FormData();
           fd.append('file', file);
           fd.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
-          fd.append('folder', CLOUDINARY_FOLDER);
+          fd.append('folder', cloudFolder);
           const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, { method: 'POST', body: fd });
           if (!res.ok) throw new Error('Cloudinary upload failed');
           const data = await res.json();
@@ -489,16 +539,19 @@
           });
         }
 
+        const record = { src, publicId, caption, folder: selectedFolder };
         if (isFirebaseReady && db) {
-          await addDoc(collection(db, 'srks_gallery'), { src, publicId, caption, createdAt: serverTimestamp() });
+          await addDoc(collection(db, 'srks_gallery'), { ...record, createdAt: serverTimestamp() });
         } else {
-          photos.unshift({ id: 'local_' + Date.now(), src, publicId, caption });
+          photos.unshift({ id: 'local_' + Date.now(), ...record });
           localStorage.setItem(K_PHOTOS, JSON.stringify(photos));
           renderGallery();
         }
         document.getElementById('pFile').value = '';
         document.getElementById('pCaption').value = '';
-        st.textContent = '✅ Photo uploaded!';
+        document.getElementById('pCustomFolder').value = '';
+        activeFolder = selectedFolder;
+        st.textContent = `✅ Photo uploaded to "${selectedFolder}"!`;
       } catch (e) {
         st.textContent = '❌ ' + e.message;
       }
@@ -519,8 +572,10 @@
       const data = JSON.parse(await file.text());
       if (Array.isArray(data.notices)) { notices = data.notices; localStorage.setItem(K_NOTICES, JSON.stringify(notices)); }
       if (Array.isArray(data.photos)) { photos = data.photos; localStorage.setItem(K_PHOTOS, JSON.stringify(photos)); }
+      if (Array.isArray(data.inquiries)) { inquiries = data.inquiries; localStorage.setItem(K_INQ, JSON.stringify(inquiries)); }
       renderNotices();
       renderGallery();
+      renderInquiries();
       document.getElementById('backupStatus').textContent = '✅ Backup imported!';
     };
 
